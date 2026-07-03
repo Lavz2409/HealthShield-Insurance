@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Centers the mobile-style screens on desktop, full-bleed on small viewports */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: #eef2f7;
+}
+
+.app-screen {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  background: #ffffff;
+  position: relative;
+  overflow-x: hidden;
+}
+
+@media (min-width: 640px) {
+  .app-shell {
+    align-items: center;
+    padding: 32px 0;
+  }
+  .app-screen {
+    min-height: 90vh;
+    max-height: 900px;
+    border-radius: 32px;
+    box-shadow: 0 30px 60px rgba(15, 40, 80, 0.18);
+    overflow-y: auto;
+  }
+}
+
+/* hide scrollbar but keep scroll */
+.app-screen::-webkit-scrollbar {
+  width: 0px;
+}
+
+.otp-input {
+  caret-color: #0b5fa8;
+}
